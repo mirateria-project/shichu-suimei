@@ -1,0 +1,17 @@
+{
+  "name": "しーちゃんの四柱推命",
+  "short_name": "四柱推命",
+  "description": "生年月日で命式・性格タイプ・五行・今日の運勢・10年ごとの運気・相性が分かる",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0f17",
+  "theme_color": "#0d0f17",
+  "lang": "ja",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

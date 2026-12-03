@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>しーちゃんの四柱推命</title>
+<meta name="theme-color" content="#0d0f17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="四柱推命">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+/* VOICE: おごそか。易者の前に座った時の静けさ
+   IDEA: 夜の占い処。ろうそくの灯りと金の縁取り、巻物に書かれた命式
+   PICTURE: 易者しーちゃん＋吹き出し、性格タイプのしーちゃん
+   COLOUR: 墨の黒と濃紺、金、五行の5色だけ差し色
+   TYPE: 見出しは明朝、本文は丸ゴシック */
+:root{color-scheme:dark;--bg:#0d0f17;--bg2:#141826;--card:#171b2a;--line:#c9a24a;--gold:#e8cf8a;--ink:#ece6d6;--sub:#a9a294;--red:#c2142f;
+ --e0:#4fb86a;--e1:#e5533d;--e2:#d4a63a;--e3:#c9d1dc;--e4:#3f86e6}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.6 "Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;
+ background:radial-gradient(120% 60% at 50% 0,#1d2340 0,var(--bg) 60%) fixed,var(--bg);min-height:100vh;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.min{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.wrap{max-width:720px;margin:0 auto;padding:12px 14px 40px;position:relative}
+.wrap>*{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* buttons */
+.btn{appearance:none;border:0;border-radius:14px;font:inherit;font-weight:800;cursor:pointer;min-height:48px;padding:10px 14px;background:#2a3150;color:#fff;box-shadow:0 5px 0 #11152a;transition:transform .06s,box-shadow .06s,filter .06s;touch-action:manipulation}
+.btn:active,.btn.pr{transform:translateY(5px);box-shadow:0 0 0 #0000;filter:brightness(.8)}
+.btn.gold{background:linear-gradient(180deg,#f1d98f,#c9a24a);color:#2b1d00;box-shadow:0 5px 0 #7a5d1c}
+.btn.red{background:var(--red);box-shadow:0 5px 0 #6e0a1a}
+.btn.gray{background:#3a3f4b;box-shadow:0 5px 0 #1d2027}
+.btn.sel{background:var(--gold);color:#2b1d00;box-shadow:0 5px 0 #7a5d1c}
+/* cards */
+.card{background:linear-gradient(180deg,var(--card),#121521);border:1px solid #c9a24a66;border-radius:20px;padding:16px;margin:0 0 16px;box-shadow:0 0 0 4px #0d0f17,0 0 0 5px #c9a24a33,0 10px 24px #0007}
+.card h2{margin:0 0 12px;font-size:22px;line-height:1.3;color:var(--gold);display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:700;letter-spacing:.05em}
+.card h2 .tag{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-size:13px;background:#c9a24a22;color:var(--gold);border:1px solid #c9a24a88;border-radius:99px;padding:2px 10px;letter-spacing:0}
+.note{font-size:14px;color:var(--sub);background:#0f121c;border-radius:12px;padding:10px 12px;margin-top:12px;line-height:1.6}
+.empty{color:var(--sub);text-align:center;padding:14px 0}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:10px;padding:6px 2px 12px}
+header img{width:50px;height:50px;border-radius:12px;box-shadow:0 3px 8px #0008}
+h1{margin:0;font-size:clamp(24px,6.6vw,34px);line-height:1.1;color:var(--gold);letter-spacing:.06em;text-shadow:0 0 14px #c9a24a55}
+h1 small{display:block;font-size:13px;color:var(--sub);letter-spacing:.2em;margin-top:4px;font-family:"Hiragino Maru Gothic ProN",sans-serif}
+.hero{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:8px;align-items:end;margin-bottom:12px}
+.shi{position:relative}
+.shi::before{content:"";position:absolute;left:8%;right:8%;bottom:2%;height:70%;border-radius:50%;background:radial-gradient(circle,#ffd77a44,transparent 70%);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.4}}
+.shi img{position:relative;width:100%;display:block;filter:drop-shadow(0 6px 8px #000a)}
+.bal{position:relative;background:#f6efdc;color:#2a2112;border:3px solid var(--line);border-radius:20px;padding:14px;font-size:17px;font-weight:700;min-height:110px;margin-bottom:26%;line-height:1.55}
+.bal::before{content:"";position:absolute;left:-17px;bottom:26px;border:11px solid transparent;border-right:15px solid var(--line)}
+.bal::after{content:"";position:absolute;left:-10px;bottom:29px;border:8px solid transparent;border-right:11px solid #f6efdc}
+</style>
+<div class="wrap" id="app">
+ <header>
+  <img src="icon-192.png" alt="">
+  <h1 class="min"><span data-en="Shi-chan's Four Pillars">しーちゃんの四柱推命</span><small data-en="FOUR PILLARS OF DESTINY">生年月日で見る あなたの命</small></h1>
+ </header>
+ <section class="hero">
+  <div class="shi"><img id="shiImg" src="eki0.png" alt="しーちゃん"></div>
+  <div class="bal" id="bal" aria-live="polite"></div>
+ </section>
+
+<style>
+.form{display:grid;gap:12px}
+.form label{display:block;font-size:14px;color:var(--sub);font-weight:700;margin-bottom:4px}
+.form input,.form select{width:100%;font:inherit;font-size:18px;color:var(--ink);background:#0f121c;border:2px solid #c9a24a66;border-radius:14px;padding:10px 12px;min-height:52px;color-scheme:dark}
+.form input:focus,.form select:focus{outline:3px solid var(--gold);border-color:var(--gold)}
+.ymd{display:grid;grid-template-columns:minmax(0,1.6fr) auto minmax(0,1fr) auto minmax(0,1fr) auto;gap:6px;align-items:center}
+.ymd input{text-align:center;font-size:22px;font-weight:800;padding:10px 4px}
+.ymd span{font-weight:800;color:var(--gold)}
+.sexb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.go{width:100%;font-size:20px;letter-spacing:.2em;min-height:56px}
+.people{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pp{display:flex;align-items:center;gap:6px;background:#0f121c;border:2px solid #c9a24a44;border-radius:99px;padding:4px 4px 4px 12px;cursor:pointer;font-weight:700;transition:transform .06s}
+.pp.cur{border-color:var(--gold);background:#2b2410}
+.pp.pr{transform:scale(.95)}
+.pp b{font-family:"Hiragino Mincho ProN",serif;color:var(--gold)}
+.pp .x{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;font-size:15px}
+</style>
+ <section class="card">
+  <h2><span data-en="1. Your birth data">① 生年月日を入れる</span></h2>
+  <div class="form">
+   <div><label for="fName" data-en="Name (nickname is fine)">名前（ニックネームでOK）</label><input id="fName" type="text" maxlength="16" placeholder="例：アキ" data-en-ph="e.g. Aki"></div>
+   <div><label for="fY" data-en="Birthday (numbers)">生年月日（数字で入れてね）</label>
+    <div class="ymd"><input id="fY" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="1970" autocomplete="off"><span data-en="Y">年</span><input id="fM" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="6" autocomplete="off"><span data-en="M">月</span><input id="fD" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="15" autocomplete="off"><span data-en="D">日</span></div></div>
+   <div><label for="fHour" data-en="Birth time">生まれた時間</label><select id="fHour"></select></div>
+   <div class="sexb"><button class="btn" id="sxM" data-en="Male">男性</button><button class="btn" id="sxF" data-en="Female">女性</button></div>
+   <button class="btn gold go min" id="goBtn" data-en="Read my fortune">占う</button>
+  </div>
+  <div class="people" id="people"></div>
+  <div class="note" data-en="Saved names appear here. Tap a name to switch. Time unknown is fine (3 pillars).">占った人はここに残ります。名前をタップで切りかえ。時間が分からなくても占えます（3つの柱で見ます）。</div>
+ </section>
+
+<style>
+.pill{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pc{background:#0f121c;border:1px solid #c9a24a55;border-radius:14px;text-align:center;padding:8px 4px 10px;opacity:0;transform:translateY(-16px) scale(.9)}
+.pc.on{animation:drop .5s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes drop{to{opacity:1;transform:none}}
+.pc.me{border:2px solid var(--gold);background:#231d0d}
+.pc .lb{font-size:13px;color:var(--sub);font-weight:700}
+.pc .k{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;font-size:clamp(30px,10vw,46px);line-height:1.15;font-weight:700}
+.pc .tg{font-size:12px;color:var(--gold);min-height:18px;font-weight:700}
+.pc .sub{font-size:12px;color:var(--sub);font-weight:600;line-height:1.35;margin-top:4px}
+.pc .none{font-size:15px;color:var(--sub);padding:28px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:1px}
+</style>
+ <section class="card" id="cMeishiki"></section>
+
+<style>
+.type{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:12px;align-items:center}
+.type img{width:100%;display:block;filter:drop-shadow(0 6px 10px #000c)}
+.type .nm{font-family:"Hiragino Mincho ProN",serif;font-size:clamp(26px,7vw,34px);color:var(--gold);line-height:1.2;font-weight:700}
+.type .nm small{display:block;font-size:15px;color:var(--sub);font-family:"Hiragino Maru Gothic ProN",sans-serif}
+.type p{margin:8px 0 0;font-size:16px}
+.kv{display:grid;gap:8px;margin-top:12px}
+.kv div{background:#0f121c;border-radius:12px;padding:10px 12px;font-size:16px}
+.kv b{color:var(--gold);margin-right:6px}
+.allTypes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}
+.allTypes button{background:#0f121c;border:1px solid #c9a24a33;border-radius:12px;padding:4px;cursor:pointer;color:var(--sub);font:inherit;font-size:11px;font-weight:700;transition:transform .06s}
+.allTypes button.me{border:2px solid var(--gold);color:var(--gold)}
+.allTypes button.pr{transform:scale(.92)}
+.allTypes img{width:100%;display:block}
+</style>
+ <section class="card" id="cType"></section>
+
+<style>
+.orbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end;height:150px;margin-top:4px}
+.orb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.orb i{display:block;border-radius:50%;box-shadow:inset -6px -8px 14px #0006,inset 6px 6px 10px #fff5,0 0 18px currentColor;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.orb span{margin-top:6px;font-family:"Hiragino Mincho ProN",serif;font-size:20px;font-weight:700}
+.orb small{font-size:13px;color:var(--sub);font-weight:700}
+.lack{margin-top:12px;background:#0f121c;border-radius:12px;padding:10px 12px;font-weight:700}
+</style>
+ <section class="card" id="cGogyo"></section>
+
+<style>
+.stars{font-size:30px;letter-spacing:3px;color:#ffd977;text-shadow:0 0 10px #c9a24a}
+.fbox{background:#0f121c;border-radius:12px;padding:10px 12px;margin-top:8px;font-weight:700}
+.fbox b{display:block;color:var(--gold);font-size:15px}
+.chip{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-4px;border:2px solid #fff8;margin-right:6px}
+</style>
+ <section class="card" id="cYear"></section>
+
+<style>
+.banner{background:#3b3f47;border-radius:18px;padding:10px;margin:0 0 16px;text-align:center;box-shadow:0 5px 0 #0006}
+.banner a{display:block;text-decoration:none;color:#fff}
+.banner img{width:100%;display:block;border-radius:10px}
+.banner .addr{font-size:14px;margin-top:6px;color:#f1f1f1}
+.np{display:none;margin-top:10px;border-radius:12px;overflow:hidden;background:#111;cursor:pointer}
+.np.show{display:block}
+.np span{display:inline-block;white-space:nowrap;font-weight:900;font-size:18px;padding:10px 12px;animation:npin 3s ease-out forwards,rainbow 1.2s linear 3s infinite}
+@keyframes npin{from{transform:translateX(100vw)}to{transform:translateX(0)}}
+@keyframes rainbow{0%{color:#ff3b3b;text-shadow:0 0 10px #ff3b3b}25%{color:#ffe23b;text-shadow:0 0 10px #ffe23b}50%{color:#3bff7a;text-shadow:0 0 10px #3bff7a}75%{color:#3bc9ff;text-shadow:0 0 10px #3bc9ff}100%{color:#ff3bd8;text-shadow:0 0 10px #ff3bd8}}
+</style>
+ <section class="banner" id="banner">
+  <a href="https://www.instagram.com/mirateria.project/" target="_blank" rel="noopener">
+   <img src="logo.jpg" alt="MIRATERIA ミラテリア">
+   <div class="addr" data-en="379-3 Nagake, Yaese, Shimajiri, Okinawa">沖縄県島尻郡八重瀬町長毛379-3</div>
+  </a>
+  <div class="np" id="np" role="button"><span id="npText"></span></div>
+ </section>
+
+<style>
+.calHead{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center;margin-top:14px}
+.calHead b{text-align:center;font-size:19px;color:var(--gold);font-family:"Hiragino Mincho ProN",serif}
+.calHead .btn{padding:0;font-size:20px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}
+.cal .w{text-align:center;font-size:12px;color:var(--sub);font-weight:700}
+.cal .w.su{color:#ff8a8a}.cal .w.sa{color:#8ab8ff}
+.cd{background:#0f121c;border:2px solid transparent;border-radius:10px;min-height:52px;padding:3px 2px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);transition:transform .06s}
+.cd.pr{transform:scale(.92)}
+.cd .n{font-size:15px;font-weight:800;line-height:1.2}
+.cd .s{font-size:12px;color:#ffd977;letter-spacing:-1px;line-height:1.2;white-space:nowrap}
+.cd.pick{background:#2b2410;border-color:#c9a24a}
+.cd.today{border-color:#ffe600;animation:blink 1s step-end infinite}
+@keyframes blink{50%{border-color:transparent}}
+.cd.blank{visibility:hidden}
+.cd.lv5{background:#3a2a06}.cd.lv1{opacity:.75}
+</style>
+ <section class="card" id="cToday"></section>
+
+<style>
+.dy{display:grid;grid-template-columns:86px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:10px 6px;border-top:1px dashed #c9a24a33}
+.dy:first-of-type{border-top:0}
+.dy.now{background:#2b2410;border-radius:12px;border:1px solid var(--gold)}
+.dy .a{font-weight:900;font-size:17px;color:var(--gold);white-space:nowrap}
+.dy .a small{display:block;font-size:12px;color:var(--sub);font-weight:700}
+.dy .t{font-weight:700;font-size:15px}
+.dy .t .k{font-family:"Hiragino Mincho ProN",serif;font-size:20px;margin-right:6px}
+.dy .r{font-size:24px;text-align:center;font-weight:900}
+.nowb{display:inline-block;margin-top:4px;background:var(--gold);color:#2b1d00;border-radius:99px;padding:0 10px;font-size:13px}
+.r5{color:#ffd977}.r3{color:#9fd5ff}.r1{color:#a9a294}
+</style>
+ <section class="card" id="cDaiun"></section>
+
+<style>
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;text-align:center}
+.pair img{width:100%;max-width:170px;display:block;margin:0 auto}
+.pair .nm{font-weight:800;font-size:15px}
+.hearts{font-size:28px;color:#ff6b8a;text-shadow:0 0 10px #ff6b8a88;letter-spacing:2px}
+.aisel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.aisel .btn{min-height:44px;font-size:15px;padding:6px 12px}
+</style>
+ <section class="card" id="cAisho"></section>
+
+<style>
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tools .btn,.tools a.btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-size:16px;line-height:1.25}
+.ig{background:linear-gradient(45deg,#f9a825,#e91e63,#8e24aa)!important;box-shadow:0 5px 0 #4a1060!important}
+.ver{text-align:center;font-size:13px;color:var(--sub);margin-top:14px}
+</style>
+ <section class="card">
+  <div class="tools">
+   <button class="btn gold" id="homeBtn" data-en="Add to Home Screen">ホーム画面に追加する方法</button>
+   <button class="btn" id="shotBtn" data-en="Save whole screen as image">画面全体を画像で保存</button>
+   <a class="btn ig" href="https://www.instagram.com/mirateria.project/" target="_blank" rel="noopener" data-en="Instagram">インスタグラム</a>
+   <button class="btn gray" id="topBtn" data-en="Back to top">いちばん上へ</button>
+  </div>
+  <div class="note" data-en="Four Pillars is an old Eastern fortune-telling tradition. Enjoy it as a hint for daily life. It is not a prediction of illness or the future.">四柱推命は昔から伝わる東洋の占いです。毎日のヒントとして楽しんでね。病気や未来を当てるものではありません。</div>
+  <div class="ver" id="ver"></div>
+ </section>
+</div>
+
+<style>
+.op{position:fixed;inset:0;z-index:70;background:radial-gradient(90% 70% at 50% 60%,#1b1f33 0,#07080c 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:opacity .7s ease;overflow:hidden;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+.op.out{opacity:0;pointer-events:none}
+.op .ring{position:absolute;height:104%;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.28;animation:spin 120s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.op .ttl{position:relative;text-align:center;color:#f3e3b5;opacity:0;animation:fadeUp 1.6s ease-out .6s forwards}
+.op .ttl b{display:block;font-size:clamp(28px,8vw,44px);letter-spacing:.12em;text-shadow:0 0 16px #c9a24a99,0 2px 0 #000;white-space:nowrap}
+.op .ttl small{display:block;font-size:13px;letter-spacing:.4em;color:#b9ab86;margin-top:6px}
+.op .stage{position:relative;display:grid;grid-template-columns:1fr minmax(0,min(62vw,40vh)) 1fr;align-items:end;width:100%;max-width:560px;margin-top:4vh;margin-bottom:2vh}
+.op .stage img{position:relative;width:100%;display:block;filter:drop-shadow(0 0 22px #ffd77a33) drop-shadow(0 8px 10px #000);opacity:0;animation:fadeIn 1.4s ease-out .2s forwards}
+.cdl{position:relative;justify-self:center;width:24px;height:min(22vh,150px);position:relative;background:linear-gradient(90deg,#d9cfb6,#fff7e2 45%,#bfb497);border-radius:4px 4px 2px 2px;box-shadow:0 0 30px #ffb34755}
+.cdl::before{content:"";position:absolute;left:50%;top:-30px;width:18px;height:30px;margin-left:-9px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 75%,#fff 0,#ffe08a 25%,#ff9a2e 60%,#ff5a1f00 75%);filter:blur(.4px);transform-origin:50% 100%;animation:flick 1.2s ease-in-out infinite alternate}
+.cdl::after{content:"";position:absolute;left:50%;top:-90px;width:160px;height:160px;margin-left:-80px;border-radius:50%;background:radial-gradient(circle,#ffb34733,transparent 65%);animation:flick2 2s ease-in-out infinite alternate}
+@keyframes flick{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.9,1.08) rotate(2deg)}100%{transform:scale(1.05,.95) rotate(-1deg)}}
+@keyframes flick2{to{opacity:.55}}
+.op .say{position:relative;margin-top:10px;background:#f6efdc;color:#2a2112;border:3px solid var(--line);border-radius:18px;padding:10px 16px;font-weight:800;font-size:17px;opacity:0;animation:fadeIn 1s ease-out 1.6s forwards}
+.op .say::before{content:"";position:absolute;left:50%;top:-16px;margin-left:-10px;border:10px solid transparent;border-bottom:14px solid var(--line)}
+.op .start{position:relative;margin-top:3vh;min-width:60%;max-width:340px;font-size:clamp(18px,2.8vh,24px);letter-spacing:.3em;padding:12px 18px 12px 26px;color:#f3e3b5;background:#14161cdd;border:2px solid #c9a24a;border-radius:14px;box-shadow:0 4px 0 #6b5422,0 0 18px #c9a24a44;opacity:0;animation:fadeIn 1s ease-out 2.2s forwards;cursor:pointer;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;transition:transform .06s,box-shadow .06s}
+.op .start:active,.op .start.pr{transform:translateY(4px);box-shadow:0 0 0 #0000}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{to{opacity:1}}
+/* modal */
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:80;padding:16px}
+.modal.show{display:flex}
+.mbox{background:#f6efdc;color:#1d1a14;border-radius:20px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:14px;text-align:center}
+.mbox img{width:100%;border-radius:12px;display:block}
+.mbox p{margin:10px 0;font-weight:700}
+.mbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.privacy{position:fixed;inset:0;z-index:90;background:#000d;display:none;align-items:center;justify-content:center;padding:20px}
+.privacy.show{display:flex}
+.privacy div{background:#fff;color:#d40000;font-weight:900;font-size:20px;border-radius:18px;padding:20px;max-width:520px;text-align:center;border:4px solid #d40000}
+.privacy small{display:block;color:#333;font-size:14px;margin-top:10px;font-weight:700}
+</style>
+<div class="op" id="op" role="button" aria-label="はじめる">
+ <div class="ttl min"><b data-en="Four Pillars">しーちゃんの四柱推命</b><small data-en="FOUR PILLARS OF DESTINY">年 ・ 月 ・ 日 ・ 時</small></div>
+ <div class="stage"><svg class="ring" id="ring" viewBox="-100 -100 200 200" aria-hidden="true"></svg><span class="cdl"></span><img id="opImg" src="eki0.png" alt=""><span class="cdl"></span></div>
+ <div class="say" data-en="Tell me your birthday">生年月日を教えてね</div>
+ <button class="start" id="opGo" data-en="START">はじめる</button>
+</div>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="privacy" id="privacy"><div><span data-en="This app does not collect or send personal information. It only receives banner notices.">本アプリは個人情報を収集・送信しません。通信はバナー広告の受信のみを行います。</span><small data-en="Tap to close">タップで閉じます</small></div></div>
+
+<script>
+{
+const VERSION='1.0.1';
+const BANNER_URL='https://mirateria-project.github.io/bana.kanri/banner.json';
+const KEY='shichuSuimei.v1';
+const JA=(navigator.language||'ja').toLowerCase().startsWith('ja');
+const t=(j,e)=>JA?j:e;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- 暦の計算（オフラインで動く） ---------- */
+const STEM=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const STEM_Y=['きのえ','きのと','ひのえ','ひのと','つちのえ','つちのと','かのえ','かのと','みずのえ','みずのと'];
+const BR=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const BR_Y=['ね','うし','とら','う','たつ','み','うま','ひつじ','さる','とり','いぬ','い'];
+const STEM_EL=[0,0,1,1,2,2,3,3,4,4];
+const BR_EL=[4,2,0,0,2,1,1,2,3,3,2,4];
+const BR_MAIN=[9,5,0,1,4,2,3,5,6,7,4,8];
+const EL=[['木','Wood'],['火','Fire'],['土','Earth'],['金','Metal'],['水','Water']];
+const ELC=['#4fb86a','#e5533d','#d4a63a','#c9d1dc','#3f86e6'];
+const ELCOL=[['緑','green'],['赤','red'],['黄色・茶色','yellow / brown'],['白・金色','white / gold'],['黒・紺','black / navy']];
+const jdOf=(y,mo,d,h,mi)=>(Date.UTC(y,mo-1,d,h,mi)-9*3600e3)/864e5+2440587.5;
+function sunLon(jd){const T=(jd-2451545)/36525,r=Math.PI/180;
+  const L0=280.46646+36000.76983*T+.0003032*T*T,M=(357.52911+35999.05029*T-.0001537*T*T)*r;
+  const C=(1.914602-.004817*T-.000014*T*T)*Math.sin(M)+(.019993-.000101*T)*Math.sin(2*M)+.000289*Math.sin(3*M);
+  const O=(125.04-1934.136*T)*r;return(((L0+C-.00569-.00478*Math.sin(O))%360)+360)%360}
+function jdAtLon(target,jd){for(let i=0;i<30;i++){const d=((target-sunLon(jd))%360+540)%360-180;if(Math.abs(d)<1e-6)break;jd+=d/360*365.2422}return jd}
+const mIdx=lon=>Math.floor((((lon-315)%360)+360)%360/30);
+const dayIdx=(y,mo,d)=>{const jdn=Math.floor(Date.UTC(y,mo-1,d)/864e5+2440588);return((jdn+49)%60+60)%60};
+function pillars(y,mo,d,h){
+  const jd=jdOf(y,mo,d,h==null?12:h,h==null?0:30),lon=sunLon(jd),m=mIdx(lon);
+  const py=(mo<=2&&m>=10)?y-1:y,ys=((py-4)%10+10)%10,yb=((py-4)%12+12)%12;
+  const dx=dayIdx(y,mo,d),ds=dx%10,db=dx%12;
+  let hp=null;if(h!=null){const hb=Math.floor((h+1)/2)%12;hp=[(ds*2+hb)%10,hb]}
+  return{jd,lon,m,py,Y:[ys,yb],M:[(ys*2+2+m)%10,(m+2)%12],D:[ds,db],H:hp};
+}
+const pairOf=i=>[i%10,i%12];
+const idx60=(s,b)=>{for(let i=0;i<60;i++)if(i%10===s&&i%12===b)return i;return 0};
+/* 通変星 */
+const TG=[['比肩','Companion'],['劫財','Rival'],['食神','Joy'],['傷官','Talent'],['偏財','Chance'],['正財','Steady wealth'],['偏官','Challenge'],['正官','Honor'],['偏印','Inspiration'],['印綬','Support']];
+const tgOf=(me,o)=>((STEM_EL[o]-STEM_EL[me]+5)%5)*2+((me%2)===(o%2)?0:1);
+const relEl=(me,el)=>(el-STEM_EL[me]+5)%5;
+
+/* ---------- 文章データ ---------- */
+const TYPES=[
+ {n:['大きな木','Great Tree'],d:['まっすぐ空へ伸びる大きな木。曲がったことが大嫌いで、面倒見のいいリーダータイプ。','A great tree growing straight up. Honest, caring, a natural leader.'],s:['向上心・責任感・人から頼られる力','Ambition, responsibility, people rely on you'],c:['がんこになりやすいので、たまには人に甘えてOK','You can be stubborn. It is OK to lean on others']},
+ {n:['草花','Flowers'],d:['やわらかく、しなやかな草花。人と人をつなぐのが上手で、どこでも根をはれる人。','Soft, flexible flowers. You connect people and can grow anywhere.'],s:['協調性・ねばり強さ・こまやかな気配り','Harmony, persistence, thoughtful care'],c:['周りに合わせすぎて疲れやすいので、自分の時間も大事に','You may tire from fitting in. Keep time for yourself']},
+ {n:['太陽','Sun'],d:['みんなを照らす太陽。明るく元気で、いるだけで場がパッと明るくなる人。','The sun that lights everyone. Cheerful and full of energy.'],s:['行動力・おおらかさ・まっすぐな正直さ','Drive, generosity, honesty'],c:['熱しやすく冷めやすいので、ひと呼吸おいてから決めよう','Quick to heat, quick to cool. Pause before deciding']},
+ {n:['灯火','Candle Flame'],d:['暗い所をそっと照らすろうそくの火。静かな情熱と、深い思いやりを持つ人。','A candle lighting the dark. Quiet passion and deep kindness.'],s:['集中力・するどい直感・やさしさ','Focus, sharp intuition, kindness'],c:['気持ちをため込みやすいので、話せる人に打ち明けよう','You hold feelings in. Share them with someone you trust']},
+ {n:['山','Mountain'],d:['どっしり動かない大きな山。心が広く、みんなが安心して頼れる存在。','A steady mountain. Big-hearted, someone everyone can count on.'],s:['包容力・安定感・信用','Acceptance, stability, trust'],c:['腰が重くなりがちなので、小さな一歩から動いてみよう','You can be slow to start. Try one small step']},
+ {n:['大地','Field Earth'],d:['作物を育てる田んぼの土。人を育てるのが上手で、面倒見がとてもいい人。','Rich soil that grows crops. You are good at raising and caring for people.'],s:['面倒見・コツコツ続ける力・現実的な判断','Caring, steady effort, practical sense'],c:['心配しすぎて抱え込みやすいので、人に任せることも大切','You may worry too much. Let others help']},
+ {n:['刀・鉄','Sword & Iron'],d:['きたえられた刀や鉄。正義感が強く、決めたらまっすぐ進む人。','A forged sword. A strong sense of justice; once decided, you go straight.'],s:['決断力・行動力・さっぱりした性格','Decisiveness, action, frankness'],c:['言葉がきつく聞こえやすいので、ひと言やさしさを足そう','Your words can sound sharp. Add a gentle word']},
+ {n:['宝石','Jewel'],d:['みがかれて輝く宝石。センスがよく、繊細で美しいものが大好きな人。','A polished, shining jewel. Great taste, delicate, loves beautiful things.'],s:['美意識・ていねいさ・プライド','Sense of beauty, care, pride'],c:['傷つきやすいので、自分をほめる習慣を','You get hurt easily. Make a habit of praising yourself']},
+ {n:['海・大河','Ocean & River'],d:['どこまでも広がる海や大きな川。心が広く自由で、スケールの大きい人。','A wide ocean or great river. Free, open-minded, thinks big.'],s:['行動範囲の広さ・知恵・おおらかさ','Wide range, wisdom, easygoing'],c:['気まぐれになりやすいので、決めたことは一つずつ','You can be fickle. Finish things one by one']},
+ {n:['雨・霧','Rain & Mist'],d:['大地をうるおす雨や霧。感受性が豊かで、人の心にそっと寄りそう人。','Rain and mist that nourish the land. Sensitive, you quietly stand by people.'],s:['やさしさ・想像力・気づかい','Gentleness, imagination, consideration'],c:['不安になりやすいので、深呼吸して今日できることを','You worry easily. Breathe and do what you can today']}
+];
+const TG_DAY=[['自分のペースでOKな日。ひとりで集中すると、はかどります','Go at your own pace. Working alone goes well'],['仲間と一緒が吉。お金の使いすぎには気をつけて','Good with friends. Watch your spending'],['楽しいことが運を呼ぶ日。おいしい物を食べてのんびりと','Fun brings luck. Enjoy good food and relax'],['アイデアがひらめく日。言葉はやさしめにね','Ideas spark today. Choose gentle words'],['人とのご縁が広がる日。出かけると良いことがありそう','Connections grow. Going out brings something good'],['コツコツが実る日。片付けや家計の見直しに◎','Steady work pays off. Great for tidying and budgeting'],['いそがしくなりやすい日。一つずつ片付けよう','A busy day. Take things one at a time'],['きちんとした行動が認められる日。約束と時間を大事に','Doing things properly is noticed. Keep promises and time'],['ひらめきと学びの日。気になることを調べてみよう','A day of insight. Look up what interests you'],['目上の人に助けられる日。素直に相談すると吉','Elders help you today. Ask for advice']];
+const TG_YEAR=[['自分の力で道を切りひらく年。マイペースに目標を立てよう','A year to open your own path. Set goals at your own pace'],['仲間との協力で大きなことができる年。お金の貸し借りは慎重に','Teamwork achieves big things. Be careful lending money'],['楽しみや趣味が広がる、ゆとりの年。体づくりにも◎','A relaxed year for hobbies and fun. Good for health too'],['才能が光る年。思ったことは、言い方をひと工夫して伝えよう','Your talent shines. Choose your words with care'],['出会いとチャンスが多い年。フットワーク軽く動くと吉','Many chances and meetings. Move lightly'],['まじめな努力が形になる年。貯金や生活の土台づくりに◎','Honest effort takes shape. Build savings and foundations'],['変化とチャレンジの年。いそがしくても体を一番に','A year of change and challenge. Put your health first'],['信用と評価が高まる年。ルールを守る姿勢が幸運を呼ぶ','Trust and reputation rise. Doing things right brings luck'],['新しい学びや変化に縁がある年。気になることに挑戦を','New learning comes your way. Try what interests you'],['学びと支えに恵まれる年。勉強や資格を始めるのにぴったり','Blessed with support. Perfect for study or a qualification']];
+const TG_DAIUN=[['自立の時期','Independence'],['仲間の時期','Friends'],['楽しみの時期','Enjoyment'],['才能の時期','Talent'],['チャンスの時期','Chances'],['積み上げの時期','Building up'],['挑戦の時期','Challenge'],['信用の時期','Trust'],['変化と学びの時期','Change & learning'],['支えられる時期','Support']];
+const ADV=[null,['じっくり充電の日。無理せずのんびりね','A recharge day. Take it easy'],['ひかえめが吉。早めに休もう','Keep it low-key. Rest early'],['ふつうの日。いつもどおりが一番','An ordinary day. Your usual pace is best'],['いい流れ。笑顔でいれば、さらに運アップ','Good flow. Smile for even more luck'],['最高の一日！やりたかったことを始めよう','A great day! Start what you have wanted to do']];
+const ITEMS=[['お茶','tea'],['ハンカチ','a handkerchief'],['手帳','a notebook'],['花','flowers'],['音楽','music'],['甘いもの','something sweet'],['散歩','a walk'],['写真','photos'],['小銭入れ','a coin purse'],['鏡','a mirror'],['帽子','a hat'],['お守り','a charm']];
+const SHIGO=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+const isGo=(a,b)=>SHIGO.some(([x,y])=>(a===x&&b===y)||(a===y&&b===x));
+const isChu=(a,b)=>(a-b+12)%12===6;
+
+/* ---------- 状態（自動保存） ---------- */
+let S={people:[],cur:-1,sex:'M',seenPrivacy:false,aite:-1};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object')S=Object.assign(S,v)}catch(e){}
+if(!Array.isArray(S.people))S.people=[];
+S.view=null;S.pick=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+addEventListener('pagehide',save);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
+
+/* ---------- 言語 ---------- */
+if(!JA){document.documentElement.lang='en';document.title="Shi-chan's Four Pillars";
+ document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset.en});
+ document.querySelectorAll('[data-en-ph]').forEach(el=>{el.placeholder=el.dataset.enPh})}
+$('ver').textContent=t('バージョン ','Version ')+VERSION;
+
+/* ---------- 音と押した感 ---------- */
+let AC=null;
+function ac(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function beep(){const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=1250;g.gain.setValueAtTime(.08,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.07);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.08)}catch(e){}}
+function bell(){const a=ac();if(!a)return;try{[660,990,1320].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;const s=a.currentTime+i*.12;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.12,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+1.4);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+1.5)})}catch(e){}}
+function don(){const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(160,a.currentTime);o.frequency.exponentialRampToValueAtTime(60,a.currentTime+.25);g.gain.setValueAtTime(.25,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.3);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.32)}catch(e){}}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,a,.pp,.cd,.np,.op .start');if(!b||b.classList.contains('blank'))return;beep();b.classList.add('pr');setTimeout(()=>b.classList.remove('pr'),140)},{passive:true});
+
+/* ---------- しーちゃん（口ぱく・声なし） ---------- */
+const EK=['eki0.png','eki1.png'];EK.forEach(s=>{const i=new Image();i.src=s});
+function mouth(img,on){clearInterval(img._mt);if(!on){img.src=EK[0];return}let k=0;img._mt=setInterval(()=>{k^=1;img.src=EK[k]},170)}
+let typer=null;
+function speak(text){const el=$('bal'),img=$('shiImg');clearInterval(typer);el.textContent='';mouth(img,true);let i=0;const ch=[...text];
+ typer=setInterval(()=>{el.textContent+=ch[i++]||'';if(i>=ch.length){clearInterval(typer);setTimeout(()=>mouth(img,false),200)}},50)}
+
+/* ---------- 入力 ---------- */
+{let h=`<option value="">${t('わからない','Unknown')}</option>`;for(let i=0;i<24;i++)h+=`<option value="${i}">${t(`${i}時台`,`${i}:00–${i}:59`)}</option>`;$('fHour').innerHTML=h}
+const getDate=()=>{const y=+$('fY').value,m=+$('fM').value,d=+$('fD').value;if(!y||!m||!d)return'';return`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`};
+function setDate(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');$('fY').value=m?m[1]:'';$('fM').value=m?String(+m[2]):'';$('fD').value=m?String(+m[3]):''}
+['fY','fM','fD'].forEach(id=>$(id).addEventListener('input',e=>{const el=e.target;el.value=el.value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\D/g,'');
+ if(id==='fY'&&el.value.length===4)$('fM').focus();
+ if(id==='fM'&&(el.value.length===2||+el.value>1))$('fD').focus();
+ if(id==='fD'&&(el.value.length===2||+el.value>3))el.blur()}));
+function setSex(s){S.sex=s;$('sxM').classList.toggle('sel',s==='M');$('sxF').classList.toggle('sel',s==='F');save()}
+$('sxM').onclick=()=>setSex('M');$('sxF').onclick=()=>setSex('F');
+function fillForm(p){$('fName').value=p?p.name:'';setDate(p?p.date:'');$('fHour').value=p&&p.hour!=null?String(p.hour):'';setSex(p?p.sex:S.sex)}
+/* 入力途中も自動保存 */
+['fName','fY','fM','fD','fHour'].forEach(id=>$(id).addEventListener('input',()=>{S.draft={name:$('fName').value,date:getDate(),y:$('fY').value,m:$('fM').value,d:$('fD').value,hour:$('fHour').value};save()}));
+$('goBtn').onclick=()=>{
+ const name=$('fName').value.trim()||t('あなた','You'),date=getDate(),hv=$('fHour').value;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){speak(t('生年月日を数字で入れてね','Please enter your birthday in numbers'));$(!$('fY').value?'fY':!$('fM').value?'fM':'fD').focus();return}
+ {const [yy,mm,dd]=date.split('-').map(Number),dt=new Date(yy,mm-1,dd);if(dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd){speak(t('その日付はないよ。もう一度見てね','That date does not exist. Please check'));return}if(dt>new Date()){speak(t('未来の日付になっているよ','That date is in the future'));return}}
+ const [y]=date.split('-').map(Number);if(y<1920){speak(t('1920年より後の生まれで入れてね','Please use a year from 1920'));return}
+ const p={name,date,hour:hv===''?null:+hv,sex:S.sex};
+ let i=S.people.findIndex(x=>x.name===name);if(i>=0)S.people[i]=p;else{S.people.push(p);i=S.people.length-1}
+ S.cur=i;S.draft=null;S.pick=null;save();renderAll(true);
+ setTimeout(()=>window.scrollTo({top:$('cMeishiki').offsetTop-10,behavior:'smooth'}),300);
+};
+function renderPeople(){
+ $('people').innerHTML=S.people.map((p,i)=>{const P=calc(p);return`<div class="pp ${i===S.cur?'cur':''}" data-i="${i}"><b>${STEM[P.pl.D[0]]}</b>${esc(p.name)}<button class="btn gray x" data-del="${i}" aria-label="${t('消す','Delete')}">✕</button></div>`}).join('');
+}
+$('people').addEventListener('click',e=>{
+ const d=e.target.closest('[data-del]');
+ if(d){e.stopPropagation();const i=+d.dataset.del;confirmBox(t(`「${S.people[i].name}」を消しますか？`,`Delete "${S.people[i].name}"?`),()=>{S.people.splice(i,1);if(S.cur===i)S.cur=S.people.length?0:-1;else if(S.cur>i)S.cur--;S.aite=-1;save();fillForm(S.people[S.cur]);renderAll(false)});return}
+ const c=e.target.closest('.pp');if(!c)return;S.cur=+c.dataset.i;S.aite=-1;S.pick=null;save();fillForm(S.people[S.cur]);renderAll(true);
+});
+
+/* ---------- 占いの中身 ---------- */
+function calc(p){
+ const [y,mo,d]=p.date.split('-').map(Number);const pl=pillars(y,mo,d,p.hour);const me=pl.D[0];
+ const cols=[pl.Y,pl.M,pl.D];if(pl.H)cols.push(pl.H);
+ const cnt=[0,0,0,0,0];cols.forEach(([s,b],i)=>{cnt[STEM_EL[s]]++;cnt[BR_EL[b]]++});
+ /* 強さ：月の支は2倍 */
+ let self=0,other=0;cols.forEach(([s,b],i)=>{[[STEM_EL[s],1],[BR_EL[b],i===1?2:1]].forEach(([el,w])=>{const r=relEl(me,el);if(r===0||r===4)self+=w;else other+=w})});
+ const strong=self>=other;
+ const fav=r=>strong?(r===1||r===2||r===3):(r===0||r===4);
+ return{p,pl,me,cnt,strong,fav,y,mo,d};
+}
+function rate(P,s,b){return(P.fav(relEl(P.me,STEM_EL[s]))?1:0)+(P.fav(relEl(P.me,BR_EL[b]))?1:0)}
+function dayLuck(P,y,mo,d){const dx=dayIdx(y,mo,d),[s,b]=pairOf(dx);let st=2+rate(P,s,b);if(isGo(b,P.pl.D[1]))st++;if(isChu(b,P.pl.D[1]))st--;st=Math.max(1,Math.min(5,st));return{s,b,st,tg:tgOf(P.me,s)}}
+function hash(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const kan=([s,b])=>STEM[s]+BR[b];
+const yomi=([s,b])=>STEM_Y[s]+'<br>'+BR_Y[b];
+
+function renderMeishiki(P){
+ const cols=[[t('年柱','Year'),P.pl.Y,t('ご先祖・子ども時代','Roots / childhood')],[t('月柱','Month'),P.pl.M,t('家族・働き盛り','Family / work')],[t('日柱','Day'),P.pl.D,t('あなた自身','Yourself')],[t('時柱','Hour'),P.pl.H,t('晩年・子ども','Later life')]];
+ $('cMeishiki').innerHTML=`<h2>${t('② あなたの命式','2. Your Four Pillars')}<span class="tag">${esc(P.p.name)}</span></h2>
+ <div class="pill">${cols.map(([lb,x,sub],i)=>x?`<div class="pc ${i===2?'me':''}" style="animation-delay:${i*.35}s"><div class="lb">${lb}</div><div class="tg">${i===2?t('★あなた','★You'):t(TG[tgOf(P.me,x[0])][0],TG[tgOf(P.me,x[0])][1])}</div>
+  <div class="k" style="color:${ELC[STEM_EL[x[0]]]}">${STEM[x[0]]}</div><div class="k" style="color:${ELC[BR_EL[x[1]]]}">${BR[x[1]]}</div>
+  <div class="lb" style="line-height:1.3">${JA?yomi(x):''}</div><div class="sub">${sub}</div></div>`:`<div class="pc" style="animation-delay:${i*.35}s"><div class="lb">${lb}</div><div class="none">${t('時間が<br>分からない','Time<br>unknown')}</div></div>`).join('')}</div>
+ <div class="note">${t(`${P.y}年${P.mo}月${P.d}日${P.p.hour!=null?` ${P.p.hour}時台`:''}生まれ。暦の上の1年は立春（2月4日ごろ）から、1か月は節入り（毎月6日ごろ）から変わります。`,`Born ${P.y}-${P.mo}-${P.d}${P.p.hour!=null?` around ${P.p.hour}:00`:''}. In this calendar the year starts at Risshun (around Feb 4) and months change at each solar term.`)}<br>
+ ${t('色：','Colors: ')}${EL.map((e,i)=>`<span class="dot" style="background:${ELC[i]}"></span>${t(e[0],e[1])}`).join('　')}</div>`;
+ requestAnimationFrame(()=>{const cs=$('cMeishiki').querySelectorAll('.pc');cs.forEach((c,i)=>{c.classList.add('on');setTimeout(don,i*350+150)})});
+}
+function renderType(P,show){
+ const k=show==null?P.me:show,T=TYPES[k],mine=k===P.me;
+ $('cType').innerHTML=`<h2>${t('③ 性格タイプ','3. Personality type')}<span class="tag">${mine?t('あなたのタイプ','Your type'):t('ほかのタイプ','Other type')}</span></h2>
+ <div class="type"><img src="t${k}.png" alt=""><div><div class="nm">${t(T.n[0],T.n[1])}<small>${STEM[k]}（${STEM_Y[k]}）・${t(EL[STEM_EL[k]][0],EL[STEM_EL[k]][1])}</small></div><p>${t(T.d[0],T.d[1])}</p></div></div>
+ <div class="kv"><div><b>${t('強み','Strengths')}</b>${t(T.s[0],T.s[1])}</div><div><b>${t('ひとこと','Tip')}</b>${t(T.c[0],T.c[1])}</div>
+ ${mine?`<div><b>${t('エネルギー','Energy')}</b>${P.strong?t('自分の力が強いタイプ。人のために力を使うと運が開きます','Strong self-energy. Using it for others opens your luck'):t('周りの力で輝くタイプ。仲間や学びを大事にすると運が開きます','You shine with support. Friends and learning open your luck')}</div>`:''}</div>
+ <div class="allTypes">${TYPES.map((x,i)=>`<button data-ty="${i}" class="${i===P.me?'me':''}"><img src="t${i}.png" alt="">${t(x.n[0],x.n[1])}</button>`).join('')}</div>
+ <div class="note">${t('10タイプ全部見られます。タップしてね。','Tap to see all 10 types.')}</div>`;
+}
+$('cType').addEventListener('click',e=>{const b=e.target.closest('[data-ty]');if(!b||S.cur<0)return;const P=calc(S.people[S.cur]);const k=+b.dataset.ty;renderType(P,k);speak(k===P.me?t('これがあなたのタイプだよ','This is your type'):t(`「${TYPES[k].n[0]}」タイプはこんな人だよ`,`This is the ${TYPES[k].n[1]} type`))});
+function renderGogyo(P){
+ const mx=Math.max(...P.cnt,1),lack=[];P.cnt.forEach((c,i)=>{if(c===0)lack.push(i)});
+ const favEl=[0,1,2,3,4].filter(i=>P.fav(relEl(P.me,i)));
+ const lucky=lack.length?lack:favEl.slice(0,2);
+ $('cGogyo').innerHTML=`<h2>${t('④ 五行バランス','4. Five elements')}</h2>
+ <div class="orbs">${P.cnt.map((c,i)=>{const sz=c?28+48*c/mx:16;return`<div class="orb"><i style="width:${sz}px;height:${sz}px;background:radial-gradient(circle at 35% 30%,#fff9,${ELC[i]} 55%);color:${ELC[i]};opacity:${c?1:.3};animation-delay:-${i*.5}s"></i><span style="color:${ELC[i]}">${t(EL[i][0],EL[i][1])}</span><small>${c}</small></div>`}).join('')}</div>
+ <div class="lack">${lack.length?t(`足りない五行：${lack.map(i=>EL[i][0]).join('・')}`,`Missing: ${lack.map(i=>EL[i][1]).join(', ')}`):t('5つ全部そろっています。バランス◎','All five are present. Well balanced')}</div>
+ <div class="lack">${t('ラッキーカラー：','Lucky colors: ')}${lucky.map(i=>`<span class="chip" style="background:${ELC[i]}"></span>${t(ELCOL[i][0],ELCOL[i][1])}`).join('　')}</div>
+ <div class="note">${t('木は火を、火は土を、土は金を、金は水を、水は木を育てます。足りない色を身につけるとバランスが整うといわれます。','Wood feeds Fire, Fire makes Earth, Earth makes Metal, Metal carries Water, Water feeds Wood. Wearing your missing color is said to bring balance.')}</div>`;
+}
+function curYearPillar(){const d=new Date();const pl=pillars(d.getFullYear(),d.getMonth()+1,d.getDate(),12);return{py:pl.py,yp:pl.Y}}
+function renderYear(P){
+ const {py,yp}=curYearPillar(),tg=tgOf(P.me,yp[0]),r=rate(P,yp[0],yp[1]);let st=2+r;if(isGo(yp[1],P.pl.D[1]))st++;if(isChu(yp[1],P.pl.D[1]))st--;st=Math.max(1,Math.min(5,st));
+ $('cYear').innerHTML=`<h2>${t(`⑤ ${py}年の運勢`,`5. Your ${py}`)}<span class="tag">${kan(yp)}${t('の年','')}</span></h2>
+ <div class="stars">${starStr(st)}</div>
+ <div class="fbox"><b>${t(TG[tg][0],TG[tg][1])}</b>${t(TG_YEAR[tg][0],TG_YEAR[tg][1])}</div>
+ <div class="fbox">${st>=4?t('追い風の年。やりたいことに手をのばそう','A tailwind year. Reach for what you want'):st===3?t('おだやかな年。日々の積み重ねが力になります','A calm year. Daily effort becomes strength'):t('土台を固める年。体と心を大事に、ゆっくり進もう','A year to build foundations. Care for body and mind')}</div>`;
+}
+function renderToday(P){
+ const now=new Date(),ty=now.getFullYear(),tm=now.getMonth()+1,td=now.getDate();
+ if(!S.view)S.view={y:ty,m:tm};
+ const pk=S.pick||{y:ty,m:tm,d:td};const L=dayLuck(P,pk.y,pk.m,pk.d);const h=hash(`${pk.y}-${pk.m}-${pk.d}|${P.p.date}`);
+ const favEl=[0,1,2,3,4].filter(i=>P.fav(relEl(P.me,i)));const ce=favEl[h%favEl.length],it=ITEMS[(h>>>5)%ITEMS.length];
+ const isToday=pk.y===ty&&pk.m===tm&&pk.d===td;
+ const {y:vy,m:vm}=S.view,first=new Date(vy,vm-1,1).getDay(),days=new Date(vy,vm,0).getDate();
+ let cells=(JA?['日','月','火','水','木','金','土']:['S','M','T','W','T','F','S']).map((w,i)=>`<div class="w ${i===0?'su':i===6?'sa':''}">${w}</div>`).join('');
+ for(let i=0;i<first;i++)cells+=`<div class="cd blank"></div>`;
+ for(let d=1;d<=days;d++){const l=dayLuck(P,vy,vm,d);cells+=`<button class="cd lv${l.st} ${vy===ty&&vm===tm&&d===td?'today':''} ${vy===pk.y&&vm===pk.m&&d===pk.d?'pick':''}" data-d="${d}"><div class="n">${d}</div><div class="s">★${l.st}</div></button>`}
+ $('cToday').innerHTML=`<h2>${isToday?t('⑥ 今日の運勢','6. Today'):t(`⑥ ${pk.m}月${pk.d}日の運勢`,`6. ${pk.m}/${pk.d}`)}<span class="tag">${kan([L.s,L.b])}${t('の日','')}</span></h2>
+ <div class="stars">${starStr(L.st)}</div>
+ <div class="fbox"><b>${t(TG[L.tg][0],TG[L.tg][1])}</b>${t(TG_DAY[L.tg][0],TG_DAY[L.tg][1])}</div>
+ <div class="fbox">${t(ADV[L.st][0],ADV[L.st][1])}</div>
+ <div class="fbox"><span class="chip" style="background:${ELC[ce]}"></span>${t('ラッキーカラー：','Lucky color: ')}${t(ELCOL[ce][0],ELCOL[ce][1])}　${t('ラッキーアイテム：','Lucky item: ')}${t(it[0],it[1])}</div>
+ <div class="calHead"><button class="btn gray" id="calPrev" aria-label="${t('前の月','Previous month')}">◀</button><b>${t(`${vy}年${vm}月`,`${vm}/${vy}`)}</b><button class="btn gray" id="calNext" aria-label="${t('次の月','Next month')}">▶</button></div>
+ <div class="cal">${cells}</div>
+ <div class="note">${t('★の数がその日の運気。日付をタップすると、その日の運勢が見られます。黄色く光っているのが今日です。','Stars show each day’s luck. Tap a date to read it. Today blinks yellow.')}</div>`;
+}
+$('cToday').addEventListener('click',e=>{
+ if(S.cur<0)return;const P=calc(S.people[S.cur]);
+ if(e.target.closest('#calPrev')){let {y,m}=S.view;m--;if(m<1){m=12;y--}S.view={y,m};save();renderToday(P);return}
+ if(e.target.closest('#calNext')){let {y,m}=S.view;m++;if(m>12){m=1;y++}S.view={y,m};save();renderToday(P);return}
+ const c=e.target.closest('[data-d]');if(!c)return;S.pick={y:S.view.y,m:S.view.m,d:+c.dataset.d};save();renderToday(P);
+ const L=dayLuck(P,S.pick.y,S.pick.m,S.pick.d);speak(t(`${S.pick.m}月${S.pick.d}日は ${starStr(L.st)}。${ADV[L.st][0]}`,`${S.pick.m}/${S.pick.d}: ${starStr(L.st)}. ${ADV[L.st][1]}`));
+ window.scrollTo({top:$('cToday').offsetTop-10,behavior:'smooth'});
+});
+function daiun(P){
+ const yang=P.pl.Y[0]%2===0,fwd=(yang&&P.p.sex==='M')||(!yang&&P.p.sex==='F'),dir=fwd?1:-1;
+ const lon=P.pl.lon,m=mIdx(lon),target=((315+30*(fwd?m+1:m))%360+360)%360;
+ const guess=P.pl.jd+dir*(((dir>0?target-lon:lon-target)%360+360)%360)/360*365.2422;
+ const jj=jdAtLon(target,guess),days=Math.abs(jj-P.pl.jd);const start=Math.max(1,Math.round(days/3));
+ const m60=idx60(P.pl.M[0],P.pl.M[1]),out=[];
+ for(let k=1;k<=9;k++){const i=((m60+dir*k)%60+60)%60,pr=pairOf(i);out.push({from:start+(k-1)*10,to:start+k*10-1,pr,tg:tgOf(P.me,pr[0]),r:rate(P,pr[0],pr[1])})}
+ return{fwd,start,list:out};
+}
+function renderDaiun(P){
+ const D=daiun(P),age=new Date().getFullYear()-P.y;const mk=['△','○','◎'],cls=['r1','r3','r5'];
+ $('cDaiun').innerHTML=`<h2>${t('⑦ 10年ごとの運気','7. Ten-year luck')}<span class="tag">${t('大運','Daiun')}</span></h2>
+ ${D.list.map(x=>`<div class="dy ${age>=x.from&&age<=x.to?'now':''}"><div class="a">${x.from}〜${x.to}${t('歳','')}<small>${P.y+x.from}〜${P.y+x.to}</small>${age>=x.from&&age<=x.to?`<span class="nowb">${t('いま','NOW')}</span>`:''}</div><div class="t"><span class="k min" style="color:${ELC[STEM_EL[x.pr[0]]]}">${kan(x.pr)}</span>${t(TG_DAIUN[x.tg][0],TG_DAIUN[x.tg][1])}</div><div class="r ${cls[x.r]}">${mk[x.r]}</div></div>`).join('')}
+ <div class="note">${t(`◎ 追い風　○ おだやか　△ 土台づくり。運気の切りかえは${D.start}歳から10年ごと（${D.fwd?'順行':'逆行'}）。△の時期は悪い時期ではなく、力をためる時期です。`,`◎ tailwind ○ calm △ building. Periods change every 10 years from age ${D.start}. △ is not bad — it is a time to store strength.`)}</div>`;
+}
+function aishoOf(P,Q){
+ const a=P.me,b=Q.me,df=(STEM_EL[b]-STEM_EL[a]+5)%5;let hz,msg,extra='';
+ if((a%5)===(b%5)&&a!==b){hz=5;msg=t('磁石のように引き合う、ぴったりの相性！','Drawn together like magnets. A perfect match!')}
+ else if(df===1||df===4){hz=4;msg=t('自然に助け合える、やさしい相性','You naturally help each other. A gentle match')}
+ else if(df===0){hz=3;msg=t('気持ちが分かり合える、友だちのような相性','You understand each other like good friends')}
+ else{hz=3;msg=t('おたがいに刺激をくれる相性。ちがいを楽しむとうまくいく','You inspire each other. Enjoy your differences')}
+ const ba=P.pl.D[1],bb=Q.pl.D[1];
+ if(isGo(ba,bb)){hz=Math.min(5,hz+1);extra=t('毎日のリズムもぴったり合います','Your daily rhythms match well')}
+ else if(isChu(ba,bb)){hz=Math.max(2,hz-1);extra=t('ぶつかったら、ひと呼吸おくと仲良し','If you clash, take a breath and stay close')}
+ return{hz,msg,extra};
+}
+function renderAisho(P){
+ const others=S.people.map((p,i)=>i).filter(i=>i!==S.cur);
+ if(!others.length){$('cAisho').innerHTML=`<h2>${t('⑧ 相性占い','8. Compatibility')}</h2><div class="empty">${t('もう1人、①で生年月日を入れて「占う」を押すと、相性が見られます。','Add one more person in step 1 to see compatibility.')}</div>`;return}
+ if(!others.includes(S.aite))S.aite=others[0];
+ const Q=calc(S.people[S.aite]),a=P.me,b=Q.me,{hz,msg,extra}=aishoOf(P,Q);
+ $('cAisho').innerHTML=`<h2>${t('⑧ 相性占い','8. Compatibility')}</h2>
+ <div class="aisel">${others.map(i=>`<button class="btn ${i===S.aite?'sel':'gray'}" data-ai="${i}">${esc(S.people[i].name)}</button>`).join('')}</div>
+ <div class="pair"><div><img src="t${a}.png" alt=""><div class="nm">${esc(P.p.name)}<br><span style="color:var(--sub)">${t(TYPES[a].n[0],TYPES[a].n[1])}</span></div></div>
+ <div class="hearts">${'♥'.repeat(hz)}<br><span style="opacity:.3">${'♥'.repeat(5-hz)}</span></div>
+ <div><img src="t${b}.png" alt=""><div class="nm">${esc(Q.p.name)}<br><span style="color:var(--sub)">${t(TYPES[b].n[0],TYPES[b].n[1])}</span></div></div></div>
+ <div class="fbox">${msg}</div>${extra?`<div class="fbox">${extra}</div>`:''}
+ <div class="note">${t('生まれた日の干支どうしで見ています。','Based on both birth-day pillars.')}</div>`;
+}
+$('cAisho').addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(!b)return;S.aite=+b.dataset.ai;save();renderAisho(calc(S.people[S.cur]));bell()});
+
+function shiSay(P){
+ const T=TYPES[P.me];const L=dayLuck(P,new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate());
+ return t(`${P.p.name}さんは「${T.n[0]}」のタイプ！ 今日は${starStr(L.st)}。${TG_DAY[L.tg][0]}`,`${P.p.name}, you are the ${T.n[1]} type! Today: ${starStr(L.st)}. ${TG_DAY[L.tg][1]}`);
+}
+function renderAll(talk){
+ renderPeople();
+ const has=S.cur>=0&&S.people[S.cur];
+ ['cMeishiki','cType','cGogyo','cYear','cToday','cDaiun','cAisho'].forEach(id=>$(id).style.display=has?'':'none');
+ if(!has){speak(t('生年月日を教えてね。あなたの命式を読むよ','Tell me your birthday and I will read your pillars'));return}
+ const P=calc(S.people[S.cur]);
+ renderMeishiki(P);renderType(P);renderGogyo(P);renderYear(P);renderToday(P);renderDaiun(P);renderAisho(P);
+ if(talk){speak(shiSay(P));bell()}
+}
+
+/* ---------- モーダル ---------- */
+function openModal(html){$('mbox').innerHTML=html;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show');$('mbox').innerHTML=''}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal()});
+function confirmBox(msg,ok){openModal(`<p style="font-size:19px">${esc(msg)}</p><div class="mbtns"><button class="btn red" id="cOk">${t('消す','Delete')}</button><button class="btn gray" data-close>${t('やめる','Cancel')}</button></div>`);$('cOk').onclick=()=>{closeModal();ok()}}
+$('homeBtn').onclick=()=>openModal(`<img src="homescreen.jpg" alt=""><p>${t('Androidの人は、Chromeで開いてね','Android: please open this page in Chrome')}</p><div class="mbtns"><button class="btn" data-close>${t('閉じる','Close')}</button></div>`);
+$('topBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+/* ---------- 画面全体を画像で保存 ---------- */
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+async function makeShot(){
+ const P=calc(S.people[S.cur]),W=1080,PAD=50,FONT='"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif';
+ const cv=document.createElement('canvas'),c=cv.getContext('2d');const B=[];const add=(txt,size,color,bold,bg)=>B.push({txt,size,color:color||'#ece6d6',bold,bg});
+ const T=TYPES[P.me],{py,yp}=curYearPillar(),now=new Date(),L=dayLuck(P,now.getFullYear(),now.getMonth()+1,now.getDate());
+ add(t('しーちゃんの四柱推命',"Shi-chan's Four Pillars"),56,'#e8cf8a',1);
+ add(`${P.p.name}  ${P.y}/${P.mo}/${P.d}${P.p.hour!=null?` ${P.p.hour}${t('時台',':00')}`:''}  ${P.p.sex==='M'?t('男性','Male'):t('女性','Female')}`,34,'#a9a294');
+ add(t('■ 命式','■ Four Pillars'),38,'#e8cf8a',1);
+ add(`${t('年柱','Year')} ${kan(P.pl.Y)}   ${t('月柱','Month')} ${kan(P.pl.M)}   ${t('日柱','Day')} ${kan(P.pl.D)}   ${t('時柱','Hour')} ${P.pl.H?kan(P.pl.H):'—'}`,40,'#ffffff',1);
+ add(t('■ 性格タイプ：','■ Type: ')+t(T.n[0],T.n[1]),38,'#e8cf8a',1);add(t(T.d[0],T.d[1]),30);add(t('強み：','Strengths: ')+t(T.s[0],T.s[1]),30);add(t('ひとこと：','Tip: ')+t(T.c[0],T.c[1]),30);
+ add(t('■ 五行バランス','■ Five elements'),38,'#e8cf8a',1);add(EL.map((e,i)=>`${t(e[0],e[1])} ${P.cnt[i]}`).join('   '),34);
+ const ty=tgOf(P.me,yp[0]);add(t(`■ ${py}年の運勢`,`■ ${py}`),38,'#e8cf8a',1);add(t(TG_YEAR[ty][0],TG_YEAR[ty][1]),30);
+ add(t('■ 今日の運勢 ','■ Today ')+starStr(L.st),38,'#e8cf8a',1);add(t(TG_DAY[L.tg][0],TG_DAY[L.tg][1])+' / '+t(ADV[L.st][0],ADV[L.st][1]),30);
+ {const favEl=[0,1,2,3,4].filter(i=>P.fav(relEl(P.me,i)));const hh=hash(`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}|${P.p.date}`);const ce=favEl[hh%favEl.length],it=ITEMS[(hh>>>5)%ITEMS.length];add(t('ラッキーカラー：','Lucky color: ')+t(ELCOL[ce][0],ELCOL[ce][1])+t('　ラッキーアイテム：','  Lucky item: ')+t(it[0],it[1]),30)}
+ add(t('■ 10年ごとの運気','■ Ten-year luck'),38,'#e8cf8a',1);daiun(P).list.forEach(x=>add(`${x.from}〜${x.to}${t('歳','')}  ${kan(x.pr)}  ${t(TG_DAIUN[x.tg][0],TG_DAIUN[x.tg][1])}  ${['△','○','◎'][x.r]}`,30));
+ {const yy=now.getFullYear(),mm=now.getMonth()+1,dd=new Date(yy,mm,0).getDate(),best=[];for(let d=1;d<=dd;d++)if(dayLuck(P,yy,mm,d).st===5)best.push(d);add(t(`■ ${mm}月の★5の日`,`■ ★5 days in ${mm}`),38,'#e8cf8a',1);add(best.length?best.map(d=>t(`${d}日`,`${d}`)).join('・'):t('なし（★4の日をねらおう）','None (aim for ★4 days)'),30)}
+ {const others=S.people.map((p,i)=>i).filter(i=>i!==S.cur);if(others.length){add(t('■ 相性','■ Compatibility'),38,'#e8cf8a',1);others.forEach(i=>{const Q=calc(S.people[i]);add(`${S.people[i].name}（${t(TYPES[Q.me].n[0],TYPES[Q.me].n[1])}）  ${'♥'.repeat(aishoOf(P,Q).hz)}  ${aishoOf(P,Q).msg}`,30)})}}
+ add(t('しーちゃん：','Shi-chan: ')+shiSay(P),32,'#2a2112',0,'#f6efdc');
+ add(`MIRATERIA ${t('沖縄県島尻郡八重瀬町長毛379-3','Yaese, Okinawa')}  Instagram: mirateria.project  v${VERSION}`,24,'#a9a294');
+ const wrap=b=>{c.font=`${b.bold?800:600} ${b.size}px ${FONT}`;const mw=W-PAD*2-(b.bg?40:0);const ls=[];let ln='';for(const ch of [...b.txt]){if(c.measureText(ln+ch).width>mw&&ln){ls.push(ln);ln=ch}else ln+=ch}if(ln)ls.push(ln);return ls};
+ const HEAD=360;let H=HEAD;const laid=B.map(b=>{const l=wrap(b);const h=l.length*b.size*1.4+(b.bg?40:0)+18;H+=h;return{b,l,h}});H+=40;
+ cv.width=W;cv.height=H;const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d2340');g.addColorStop(.3,'#0d0f17');g.addColorStop(1,'#0d0f17');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.strokeStyle='#c9a24a';c.lineWidth=3;c.strokeRect(16,16,W-32,H-32);
+ const [ty_,logo]=await Promise.all([loadImg(`t${P.me}.png`),loadImg('logo.jpg')]);
+ if(logo){const lw=W-PAD*2-300,lh=lw*logo.height/logo.width;c.fillStyle='#3b3f47';c.fillRect(PAD-10,60,lw+20,lh+20);c.drawImage(logo,PAD,70,lw,lh)}
+ if(ty_){c.drawImage(ty_,W-PAD-300,30,300,300)}
+ let y=HEAD;for(const {b,l,h} of laid){c.font=`${b.bold?800:600} ${b.size}px ${FONT}`;c.textBaseline='top';
+  if(b.bg){c.fillStyle=b.bg;c.beginPath();c.roundRect?c.roundRect(PAD,y,W-PAD*2,h-18,20):c.rect(PAD,y,W-PAD*2,h-18);c.fill()}
+  c.fillStyle=b.color;l.forEach((ln,i)=>c.fillText(ln,PAD+(b.bg?20:0),y+(b.bg?20:0)+i*b.size*1.4));y+=h}
+ return cv;
+}
+$('shotBtn').onclick=async()=>{
+ if(S.cur<0){speak(t('先に生年月日を入れて占ってね','Please read your fortune first'));return}
+ openModal(`<p>${t('画像を作っています…','Making image…')}</p>`);
+ try{const cv=await makeShot();const url=cv.toDataURL('image/png');
+  openModal(`<p>${t('画像を長押しして「写真に保存」してね','Long-press the image to save it')}</p><img src="${url}" alt=""><div class="mbtns"><button class="btn red" id="shareBtn">${t('共有・保存','Share / Save')}</button><button class="btn gray" data-close>${t('閉じる','Close')}</button></div>`);
+  $('shareBtn').onclick=async()=>{try{const blob=await (await fetch(url)).blob();const file=new File([blob],'shichu-suimei.png',{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]});else{const a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove()}}catch(e){}};
+ }catch(e){openModal(`<p>${t('画像を作れませんでした','Could not make the image')}</p><div class="mbtns"><button class="btn gray" data-close>${t('閉じる','Close')}</button></div>`)}
+};
+
+/* ---------- 個人情報の表示（初回だけ） ---------- */
+function showPrivacy(){if(!S.seenPrivacy)$('privacy').classList.add('show')}
+$('privacy').addEventListener('click',()=>{$('privacy').classList.remove('show');S.seenPrivacy=true;save()});
+
+/* ---------- 新商品バナー（受信のみ） ---------- */
+async function checkBanner(){
+ if(!navigator.onLine)return;
+ try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);
+  const r=await fetch(BANNER_URL+'?t='+Date.now(),{cache:'no-store',signal:ctl.signal});if(!r.ok)return;const d=await r.json();
+  const np=d&&(d.newProduct||d.new_product);if(!np||!np.text)return;
+  $('npText').textContent='✨ '+String(np.text).slice(0,80)+' ✨';$('np').classList.add('show');
+  $('np').onclick=()=>{if(np.image&&/^https:\/\//.test(np.image))openModal(`<img src="${esc(np.image)}" alt=""><p>${esc(np.text)}</p><div class="mbtns"><button class="btn gray" data-close>${t('閉じる','Close')}</button></div>`)};
+ }catch(e){}
+}
+
+/* ---------- オープニング ---------- */
+{const ring=$('ring');let h='<circle r="96" fill="none" stroke="#c9a24a" stroke-width=".6"/><circle r="70" fill="none" stroke="#c9a24a" stroke-width=".4"/><circle r="40" fill="none" stroke="#c9a24a" stroke-width=".4"/>';
+ for(let i=0;i<12;i++){const a=i*30*Math.PI/180;h+=`<line x1="${Math.sin(a)*70}" y1="${-Math.cos(a)*70}" x2="${Math.sin(a)*96}" y2="${-Math.cos(a)*96}" stroke="#c9a24a" stroke-width=".4"/>`;const b=(i*30+15)*Math.PI/180;h+=`<text x="${Math.sin(b)*83}" y="${-Math.cos(b)*83}" fill="#e8cf8a" font-size="12" text-anchor="middle" dominant-baseline="central" font-family="serif" transform="rotate(${i*30+15} ${Math.sin(b)*83} ${-Math.cos(b)*83})">${BR[i]}</text>`}
+ for(let i=0;i<10;i++){const b=(i*36)*Math.PI/180;h+=`<text x="${Math.sin(b)*55}" y="${-Math.cos(b)*55}" fill="#c9a24a" font-size="10" text-anchor="middle" dominant-baseline="central" font-family="serif">${STEM[i]}</text>`}
+ ring.innerHTML=h;
+ const opImg=$('opImg');setTimeout(()=>{mouth(opImg,true);setTimeout(()=>mouth(opImg,false),1600)},1600);
+ let done=false;const close=()=>{if(done)return;done=true;mouth(opImg,false);bell();const o=$('op');o.classList.add('out');setTimeout(()=>{o.remove();showPrivacy();renderAll(S.cur>=0)},700)};
+ $('op').addEventListener('click',close);if(!JA)$('op').setAttribute('aria-label','Start');
+}
+
+/* ---------- 開始 ---------- */
+if(S.cur>=S.people.length)S.cur=S.people.length-1;
+if(S.cur>=0)fillForm(S.people[S.cur]);
+else{if(S.draft){$('fName').value=S.draft.name||'';$('fY').value=S.draft.y||'';$('fM').value=S.draft.m||'';$('fD').value=S.draft.d||'';$('fHour').value=S.draft.hour||''}setSex(S.sex)}
+renderPeople();
+['cMeishiki','cType','cGogyo','cYear','cToday','cDaiun','cAisho'].forEach(id=>$(id).style.display='none');
+checkBanner();
+
+/* ---------- オフライン・自動更新 ---------- */
+if('serviceWorker' in navigator){
+ try{const had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{})}).catch(()=>{});
+  let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;save();location.reload()}});
+ }catch(e){}
+}
+}
+</script>
+</body>
+</html>
