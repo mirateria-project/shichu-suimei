@@ -41,6 +41,11 @@ body{margin:0;color:var(--ink);font:17px/1.6 "Hiragino Maru Gothic ProN","Hiragi
 .card h2{margin:0 0 12px;font-size:22px;line-height:1.3;color:var(--gold);display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:700;letter-spacing:.05em}
 .card h2 .tag{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-size:13px;background:#c9a24a22;color:var(--gold);border:1px solid #c9a24a88;border-radius:99px;padding:2px 10px;letter-spacing:0}
 .note{font-size:14px;color:var(--sub);background:#0f121c;border-radius:12px;padding:10px 12px;margin-top:12px;line-height:1.6}
+.guide{display:flex;align-items:center;gap:10px;background:#c9a24a18;border:1px solid #c9a24a66;border-radius:14px;padding:10px 12px;margin:0 0 12px}
+.guide p{margin:0;flex:1;font-size:16px;line-height:1.55;font-weight:700;color:#f3e7c4}
+.guide .say{flex:none;font-family:inherit;font-size:15px;font-weight:800;color:#2b1d00;background:linear-gradient(180deg,#f1d98f,#c9a24a);border:none;border-radius:12px;padding:10px 12px;box-shadow:0 4px 0 #7a5d1c;cursor:pointer;white-space:nowrap}
+.guide .say:active,.guide .say.pr{transform:translateY(3px);box-shadow:0 1px 0 #7a5d1c;filter:brightness(.85)}
+.guide .say.on{background:#e86a4a;color:#fff;box-shadow:0 4px 0 #7a2a18}
 .empty{color:var(--sub);text-align:center;padding:14px 0}
 </style>
 </head>
@@ -65,6 +70,64 @@ h1 small{display:block;font-size:13px;color:var(--sub);letter-spacing:.2em;margi
   <img src="icon-192.png" alt="">
   <h1 class="min"><span data-en="Shi-chan's Four Pillars">しーちゃんの四柱推命</span><small data-en="FOUR PILLARS OF DESTINY">生年月日で見る あなたの命</small></h1>
  </header>
+<style>
+.sanz{position:relative;height:126px;margin:0 -4px 6px;overflow:visible}
+.sanr{position:absolute;left:8px;right:8px;top:12px;height:10px;border-radius:5px;z-index:3;background:linear-gradient(180deg,#fff2c4 0%,#d9b25a 40%,#8a6420 80%,#5a3f10 100%);box-shadow:0 3px 6px #0008}
+.sanr::before,.sanr::after{content:"";position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff2c4,#d9b25a 45%,#6b4a12)}
+.sanr::before{left:-6px}.sanr::after{right:-6px}
+.sank{position:absolute;top:17px;z-index:2;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
+.sank img{display:block;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 0 6px #e8cf8a55) drop-shadow(0 6px 6px #000a)}
+.sanm{position:fixed;inset:0;z-index:85;background:#000c;display:none;align-items:center;justify-content:center;padding:16px}
+.sanm.on{display:flex}
+.sanb{background:#f6efdc;color:#1d1a14;border:2px solid #c9a24a;border-radius:20px;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:16px;text-align:center;font-weight:700;line-height:1.6}
+.sanb h3{margin:0 0 8px;font-size:20px;color:#6e1423}
+.sanb .ki{max-height:200px;margin:0 auto;display:block}
+.sanb .lg{max-width:260px;width:100%;border-radius:8px;margin:8px auto 2px;display:block}
+.sanb a,.sanb button{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer;transition:transform .06s,filter .06s}
+.sanb a{background:linear-gradient(45deg,#f9a825,#e91e63,#8e24aa);color:#fff;box-shadow:0 5px 0 #4a1060}
+.sanb button{background:#3a3f4b;color:#fff;box-shadow:0 5px 0 #1d2027}
+.sanb a:active,.sanb button:active{transform:translateY(5px);box-shadow:none;filter:brightness(.85)}
+</style>
+<div class="sanz" id="sanZone" aria-label="サン"><div class="sanr"></div></div>
+<div class="sanm" id="sanModal"><div class="sanb" id="sanBox"></div></div>
+<script>
+{
+const ja=(navigator.language||'ja').toLowerCase().startsWith('ja');
+const KEYS=[{n:'beniimo',ja:'紅いもパープル',en:'Purple Sweet Potato',x:.27},{n:'yozora',ja:'夜空ネイビー',en:'Night-sky Navy',x:.73}];
+const KM={w:247,h:260,px:141,py:14},H=100,SC=H/KM.h,zone=document.getElementById('sanZone'),pend=[];let g=0;
+let AC=null;function bell(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;[2093,2637].forEach((f,i)=>{const o=AC.createOscillator(),v=AC.createGain();o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(0,t+i*.05);v.gain.linearRampToValueAtTime(.08,t+i*.05+.01);v.gain.exponentialRampToValueAtTime(.0001,t+i*.05+.6);o.connect(v);v.connect(AC.destination);o.start(t+i*.05);o.stop(t+i*.05+.65)})}catch(e){}}
+const box=document.getElementById('sanBox'),md=document.getElementById('sanModal');
+function shop(k){
+ box.innerHTML='';const h=document.createElement('h3');h.textContent=ja?'🛍 ミラテリアで販売中！':'🛍 Sold at MIRATERIA!';
+ const im=document.createElement('img');im.className='ki';im.src='key-'+k.n+'.png';im.alt='';
+ const nm=document.createElement('div');nm.textContent=ja?k.ja:k.en;
+ const p=document.createElement('p');p.textContent=ja?'仲間が手作りしている魔除けのキーホルダー「サン」です。色いろいろ、文字チャームも選べます。':'"San" is a handmade good-luck charm made by our team. Many colors and letter charms.';
+ const lg=document.createElement('img');lg.className='lg';lg.src='logo.jpg';lg.alt='MIRATERIA';
+ const ad=document.createElement('div');ad.style.fontSize='14px';ad.textContent=ja?'沖縄県島尻郡八重瀬町長毛379-3':'379-3 Nagake, Yaese, Okinawa';
+ const a=document.createElement('a');a.href='https://www.instagram.com/mirateria.project/';a.target='_blank';a.rel='noopener';a.textContent=ja?'📷 インスタグラムで見る':'📷 See on Instagram';
+ const c=document.createElement('button');c.type='button';c.textContent=ja?'閉じる':'Close';c.onclick=()=>md.classList.remove('on');
+ box.append(h,im,nm,p,lg,ad,a,c);md.classList.add('on');
+}
+md.addEventListener('click',e=>{if(e.target===md)md.classList.remove('on')});
+KEYS.forEach(k=>{
+ const d=document.createElement('div');d.className='sank';const w=KM.w*SC,px=KM.px*SC,py=KM.py*SC;
+ d.style.width=w+'px';d.style.height=H+'px';d.style.left=`calc(${k.x*100}% - ${px}px)`;d.style.top=(17-py)+'px';d.style.transformOrigin=`${px}px ${py}px`;
+ d.innerHTML=`<img src="key-${k.n}.png" width="${w}" height="${H}" alt="">`;d.setAttribute('role','button');d.setAttribute('aria-label',ja?k.ja:k.en);
+ const p={el:d,th:(Math.random()-.5)*.5,om:0,L:.9+Math.random()*.25};pend.push(p);
+ d.addEventListener('click',()=>{p.om+=(Math.random()<.5?-1:1)*4;bell();setTimeout(()=>shop(k),250)});zone.appendChild(d);
+});
+let last=performance.now();
+function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;pend.forEach(p=>{const acc=-(9.8/p.L)*Math.sin(p.th-g)-1.6*p.om;p.om+=acc*dt;p.th+=p.om*dt;p.el.style.transform=`rotate(${p.th}rad)`});requestAnimationFrame(tick)}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(tick);
+function onM(e){const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;let ax=a.x,ay=a.y;
+ if(onM.f==null&&Math.abs(ay)>6)onM.f=ay<0&&!/iphone|ipad|ipod/i.test(navigator.userAgent);if(onM.f){ax=-ax;ay=-ay}
+ const so=(screen.orientation&&screen.orientation.angle)||window.orientation||0;let th=Math.atan2(ax,ay)+(so*Math.PI/180);
+ while(th>Math.PI)th-=2*Math.PI;while(th<-Math.PI)th+=2*Math.PI;g=Math.max(-1.4,Math.min(1.4,th));
+ const l=e.acceleration;if(l&&l.x!=null){const k=l.x*.05;pend.forEach(p=>p.om-=k)}}
+let asked=false;function ask(){if(asked)return;asked=true;try{if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){DeviceMotionEvent.requestPermission().then(r=>{if(r==='granted')addEventListener('devicemotion',onM)}).catch(()=>{})}else addEventListener('devicemotion',onM)}catch(e){}}
+document.addEventListener('click',ask,{capture:true});
+}
+</script>
  <section class="hero">
   <div class="shi"><img id="shiImg" src="eki0.png" alt="しーちゃん"></div>
   <div class="bal" id="bal" aria-live="polite"></div>
@@ -272,11 +335,11 @@ h1 small{display:block;font-size:13px;color:var(--sub);letter-spacing:.2em;margi
  <button class="start" id="opGo" data-en="START">はじめる</button>
 </div>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
-<div class="privacy" id="privacy"><div><span data-en="This app does not collect or send personal information. It only receives banner notices.">本アプリは個人情報を収集・送信しません。通信はバナー広告の受信のみを行います。</span><small data-en="Tap to close">タップで閉じます</small></div></div>
+<div class="privacy" id="privacy"><div><span data-en="This app does not collect personal information. It only receives banner notices and counts how many times the app is opened (no names or device details).">本アプリは個人情報を収集しません。通信は、バナー広告の受信と、アプリが開かれた回数を数えることだけです（名前や端末の情報は集めません）。</span><small data-en="Tap to close">タップで閉じます</small></div></div>
 
 <script>
 {
-const VERSION='1.0.1';
+const VERSION='1.0.4';
 const BANNER_URL='https://mirateria-project.github.io/bana.kanri/banner.json';
 const KEY='shichuSuimei.v1';
 const JA=(navigator.language||'ja').toLowerCase().startsWith('ja');
@@ -340,7 +403,7 @@ const isGo=(a,b)=>SHIGO.some(([x,y])=>(a===x&&b===y)||(a===y&&b===x));
 const isChu=(a,b)=>(a-b+12)%12===6;
 
 /* ---------- 状態（自動保存） ---------- */
-let S={people:[],cur:-1,sex:'M',seenPrivacy:false,aite:-1};
+let S={people:[],cur:-1,sex:'M',seenPrivacy2:false,aite:-1};
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object')S=Object.assign(S,v)}catch(e){}
 if(!Array.isArray(S.people))S.people=[];
 S.view=null;S.pick=null;
@@ -422,6 +485,7 @@ const yomi=([s,b])=>STEM_Y[s]+'<br>'+BR_Y[b];
 function renderMeishiki(P){
  const cols=[[t('年柱','Year'),P.pl.Y,t('ご先祖・子ども時代','Roots / childhood')],[t('月柱','Month'),P.pl.M,t('家族・働き盛り','Family / work')],[t('日柱','Day'),P.pl.D,t('あなた自身','Yourself')],[t('時柱','Hour'),P.pl.H,t('晩年・子ども','Later life')]];
  $('cMeishiki').innerHTML=`<h2>${t('② あなたの命式','2. Your Four Pillars')}<span class="tag">${esc(P.p.name)}</span></h2>
+ <div class="guide"><p>${t('生まれた日から、あなたの性格を見る表です。金色の枠があなた自身です。','This chart shows your personality from your birthday. The gold frame is you.')}</p><button class="say" data-say="${t('生まれた日から、あなたの性格を見る表です。金色の枠があなた自身です。','This chart shows your personality from your birthday. The gold frame is you.')}">${t('🔊 読み上げ','🔊 Listen')}</button></div>
  <div class="pill">${cols.map(([lb,x,sub],i)=>x?`<div class="pc ${i===2?'me':''}" style="animation-delay:${i*.35}s"><div class="lb">${lb}</div><div class="tg">${i===2?t('★あなた','★You'):t(TG[tgOf(P.me,x[0])][0],TG[tgOf(P.me,x[0])][1])}</div>
   <div class="k" style="color:${ELC[STEM_EL[x[0]]]}">${STEM[x[0]]}</div><div class="k" style="color:${ELC[BR_EL[x[1]]]}">${BR[x[1]]}</div>
   <div class="lb" style="line-height:1.3">${JA?yomi(x):''}</div><div class="sub">${sub}</div></div>`:`<div class="pc" style="animation-delay:${i*.35}s"><div class="lb">${lb}</div><div class="none">${t('時間が<br>分からない','Time<br>unknown')}</div></div>`).join('')}</div>
@@ -429,6 +493,16 @@ function renderMeishiki(P){
  ${t('色：','Colors: ')}${EL.map((e,i)=>`<span class="dot" style="background:${ELC[i]}"></span>${t(e[0],e[1])}`).join('　')}</div>`;
  requestAnimationFrame(()=>{const cs=$('cMeishiki').querySelectorAll('.pc');cs.forEach((c,i)=>{c.classList.add('on');setTimeout(don,i*350+150)})});
 }
+// 🔊 ナレーション（押したときだけ。しーちゃんは喋らない）
+function sayStop(){try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.say.on').forEach(b=>{b.classList.remove('on');b.textContent=t('🔊 読み上げ','🔊 Listen')})}
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;
+ if(!('speechSynthesis' in window)){b.textContent=t('この端末は読み上げ不可','Not supported');return}
+ if(b.classList.contains('on')){sayStop();return}
+ sayStop();const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang=JA?'ja-JP':'en-US';u.rate=JA?1:.9;
+ const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.replace('_','-').startsWith(JA?'ja':'en'));if(v)u.voice=v;
+ u.onend=u.onerror=()=>{b.classList.remove('on');b.textContent=t('🔊 読み上げ','🔊 Listen')};
+ b.classList.add('on');b.textContent=t('■ 止める','■ Stop');speechSynthesis.speak(u)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sayStop()});
 function renderType(P,show){
  const k=show==null?P.me:show,T=TYPES[k],mine=k===P.me;
  $('cType').innerHTML=`<h2>${t('③ 性格タイプ','3. Personality type')}<span class="tag">${mine?t('あなたのタイプ','Your type'):t('ほかのタイプ','Other type')}</span></h2>
@@ -590,8 +664,8 @@ $('shotBtn').onclick=async()=>{
 };
 
 /* ---------- 個人情報の表示（初回だけ） ---------- */
-function showPrivacy(){if(!S.seenPrivacy)$('privacy').classList.add('show')}
-$('privacy').addEventListener('click',()=>{$('privacy').classList.remove('show');S.seenPrivacy=true;save()});
+function showPrivacy(){if(!S.seenPrivacy2)$('privacy').classList.add('show')}
+$('privacy').addEventListener('click',()=>{$('privacy').classList.remove('show');S.seenPrivacy2=true;save()});
 
 /* ---------- 新商品バナー（受信のみ） ---------- */
 async function checkBanner(){
@@ -631,5 +705,6 @@ if('serviceWorker' in navigator){
 }
 }
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d8f249fdbbfe48959aab43828d1b3de8"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

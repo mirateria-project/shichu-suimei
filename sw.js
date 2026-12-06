@@ -1,8 +1,8 @@
 // しーちゃんの四柱推命  service worker
-const VERSION = '1.0.1';
+const VERSION = '1.0.4';
 const CACHE = 'shichu-suimei-' + VERSION;
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'logo.jpg', 'homescreen.jpg', 'eki0.png', 'eki1.png',
-  't0.png', 't1.png', 't2.png', 't3.png', 't4.png', 't5.png', 't6.png', 't7.png', 't8.png', 't9.png'];
+  't0.png', 't1.png', 't2.png', 't3.png', 't4.png', 't5.png', 't6.png', 't7.png', 't8.png', 't9.png', 'key-beniimo.png', 'key-yozora.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
